@@ -39,7 +39,7 @@ jobs:
       - name: Extract ZIP archive
         run: |
           mkdir -p extracted site
-          unzip -oq student_housing_system_local_only.zip -d extracted
+          unzip -oq student_housing_system_fixed.zip -d extracted
 
           if [ -f extracted/student_housing_system_full/index.html ]; then
             cp -a extracted/student_housing_system_full/. site/
@@ -47,7 +47,8 @@ jobs:
             cp -a extracted/. site/
           else
             echo "ERROR: index.html not found in ZIP"
-            find extracted -maxdepth 3 -type f
+            echo "ZIP contents:"
+            find extracted -maxdepth 4 -type f
             exit 1
           fi
 
